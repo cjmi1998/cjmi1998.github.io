@@ -251,3 +251,38 @@ main.main-div + footer {
   padding-top: 2rem;
   border-top: 1px solid currentColor;
 }
+
+main.main-div {
+  display: block;
+}
+
+main.main-div + footer {
+  grid-column: 1 / span 6;
+}
+
+main.main-div figure {
+  margin: 4.5rem 0;
+}
+
+main.main-div figure:first-child {
+  margin-top: 1rem;
+}
+
+main.main-div .byline {
+  margin-bottom: 3rem;
+}
+
+main.main-div .source {
+  margin-top: 4.5rem;
+}
+
+main.main-div + footer {
+  margin-top: 5rem;
+  padding: 3rem 0;
+}
+
+@media (max-width: 575px) {
+  main.main-div figure {
+    margin: 3rem 0;
+  }
+}
