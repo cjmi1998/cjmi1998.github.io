@@ -205,3 +205,49 @@ footer p, p.footer{
 .mt-1{
     margin-top: 1.0rem;
 }
+
+main.main-div figcaption {
+  font-style: italic;
+  font-size: 0.9em;
+  line-height: 1.5;
+  margin-top: 0.75rem;
+}
+
+main.main-div figure {
+  margin: 3.5rem 0;
+}
+
+main.main-div figure:first-child {
+  margin-top: 1rem;
+}
+
+main.main-div img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+main.main-div h1 {
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+
+main.main-div .byline {
+  margin: 0 0 2.5rem;
+}
+
+main.main-div p {
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+main.main-div .source {
+  font-size: 0.85em;
+  margin-top: 3rem;
+}
+
+main.main-div + footer {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid currentColor;
+}
