@@ -326,3 +326,26 @@ main.main-div .source {
     padding: 1.5rem 0;
   }
 }
+
+@media (min-width: 900px) {
+  body.grid:has(> main.main-div) {
+    grid-template-columns: minmax(0, 36rem) minmax(0, 16rem);
+    justify-content: center;
+    align-content: start;
+  }
+
+  body.grid > main.main-div {
+    grid-column: 1;
+  }
+
+  body.grid > main.main-div + footer {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 899px) {
+  body.grid {
+    max-width: 36rem;
+    margin: 0 auto;
+  }
+}
