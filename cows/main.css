@@ -285,4 +285,18 @@ main.main-div + footer {
   main.main-div figure {
     margin: 3rem 0;
   }
+    @media (min-width: 900px) {
+  main.main-div + footer {
+    grid-column: 8 / span 4;
+    grid-row: 1;
+    align-self: start;
+    margin-top: 1rem;
+    padding: 0;
+    border-top: 0;
+  }
+}
+
+main.main-div .source a {
+  font-size: inherit;
+}
 }
