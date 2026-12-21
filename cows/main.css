@@ -46,5 +46,5 @@ main.main-div .source a { font-size: inherit; }
 
 @media (max-width: 899px) {
   body.grid { max-width: 36rem; margin: 0 auto; }
-  main.main-div + footer { margin-top: 2rem; padding: 1.5rem 0; border-top: 1px solid; }
+  main.main-div + footer { margin-top: 2rem; padding: 1.5rem 0; }
 }
