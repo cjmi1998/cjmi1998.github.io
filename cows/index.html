@@ -3,40 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>The Cattle Census, 1997-2022</title>
-
   <link rel="stylesheet" type="text/css" href="assets/main.css">
 </head>
-  <body class="grid">
+<body class="grid">
+  <main class="main-div">
+    <figure>
+      <img src="assets/cows.jpg" alt="Two cows from Lechee, Navajo Nation, waiting for their hay">
+      <figcaption>Two cows from Lechee, Navajo Nation, wait for their hay. (Photo credit: Carina Imbornone)</figcaption>
+    </figure>
 
-    <div class="main-div">
-    <div>
-      <p class="mb-1"><b>Cows tk</b></p>
+    <h1>Amid US Decline in National Cattle Herd, Ranches Move North of the Rust Belt</h1>
+    <p class="byline">by Carina Imbornone<br><time datetime="2026-12-21">December 21, 2026</time></p>
 
-      <p><a href="https://joylandpublishing.com/fiction/survivors-2/" target="blank">"Survivors,"</a> <i>Joyland</i></p>
+    <p>American beef has been in decline for decades, according to USDA farm census data. A report published in November 2026 by <a href="https://www.investigatemidwest.org/us-cattle-ranches-decline-since-1978/">Investigate Midwest</a> pointed to several longstanding factors, including drought, which drives up the price of alfalfa hay—the primary food source for cattle; industry mergers and acquisitions among megafarms; and weakening free trade agreements in the wake of NAFTA. These decades-long shifts have led to an alarming loss of cattle ranches, roughly four in ten since 1978, according to Investigate Midwest. At the same time, American beef consumption is reaching new highs, according to the <a href="https://www.fb.org/news-release/u-s-meat-consumption-increases-despite-rising-prices">American Farm Bureau Federation</a>.</p>
 
-      <p> "My Understanding," <i>The End</i></p>
-         
-  </div>
-  
+    <p>To take a closer look at county-level data, I analyzed USDA cattle ranch census data from the first year of recorded data (1997) and the most recent year recorded (2022). I wanted to de-aggregate the data headlines about cattle loss over decades to understand which regions of the US have been most impacted by declining business. In doing so, I created a choropleth map in QGIS that displayed percentage change over the time period for every US county with available, coupled data. I also broke out farms that had, in either 1997 or 2022 (or both recorded years) over 1,000 head of slaughtered cattle intended for consumption. Eliminating smaller farm operations helped to visualize the magnitude of the regional shifts. While certain regions were not widely available to analyze, I was able to obtain and map extensive county data pertaining to the Midwest.</p>
+
+    <figure>
+      <img src="assets/map-all-farms.png" alt="County map of percentage change in cattle sold for slaughter, all farms, 1997 to 2022">
+      <figcaption>Data visualized reflects years of matching data, 2022 and 1997, that is publicly available. Some farms have redacted their data to avoid sharing identifiable county-level information about their businesses.</figcaption>
+    </figure>
+
+    <p>In this analysis, I found that there has been a significant decline in Rust Belt (the historic coal-producing heartland region of the US) cattle operations over the past twenty years. Instead, cattle operation expansion has pushed north of the Rust Belt region, to states like Minnesota and Wisconsin, and West of the Rust Belt, to North Dakota, South Dakota, and Nebraska. These shifts follow broader economic patterns of regional decline.</p>
+
+    <figure>
+      <img src="assets/map-large-farms.png" alt="County map of change among farms that sold over 1,000 cattle in 1997 or 2022">
+      <figcaption>Significant farms (those that have sold over 1,000 cows in a given year of data) pictured to visualize the significance of large-scale operation shifts.</figcaption>
+    </figure>
+
+    <p class="source">Source data: <a href="https://quickstats.nass.usda.gov/results/423B474B-DDD5-3987-85A3-8D5757E6932B">USDA/NASS QuickStats</a>, Cattle on Feed, Sales for Slaughter, Measured in Head</p>
+  </main>
+
   <footer>
-    <p class="mb-1"><b>Methodology</b></p>
-    <p class="mb-2">Lorem ipsum
+    <p><b>Methodology</b></p>
+    <p>[Methodology to come]</p>
+  
+    <a href="mailto:carinaimbornone@gmail.com">carinaimbornone@gmail.com</a><br>
 
-    <p>New York, NY</p>
-    <p><a href="mailto:carinaimbornone@gmail.com">carinaimbornone@gmail.com</a></p>
-    <p><a href="https://www.instagram.com/carinajmi/" target="blank">@carinajmi</a></p>
-
-
- 
-
-</div>
-
-
-    
-
-
-
-  </body>
+  </footer>
+</body>
 </html>
+
+ · HTML
