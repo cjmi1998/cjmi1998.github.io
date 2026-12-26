@@ -436,3 +436,15 @@ td:hover {
         padding: 0;
     }
 }
+
+.contact {
+    background-color: #FFFFFF;
+    color: #000000;
+    border: 2px solid #f21e0f;
+}
+
+.contact:hover {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    border-color: #f21e0f;
+}
