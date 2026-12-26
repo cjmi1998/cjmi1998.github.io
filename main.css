@@ -357,4 +357,69 @@ th:hover, td:hover {
         overflow-wrap: anywhere;
     }
 }
+
+    .contact {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: slategray;
+    color: black;
+    border: 1px solid black;
+    border-radius: 0;
+    width: 300px;
+    padding: 25px 15px;
+    box-sizing: border-box;
+    font-family: Helvetica, Arial, sans-serif;
+    text-align: center;
+    box-shadow: 3px 4px 8px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+.contact p,
+.contact a {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.5;
+    letter-spacing: 0.3px;
+    color: inherit;
+    margin: 5px 0;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile and tablet layout */
+
+@media screen and (max-width: 1024px) {
+
+    body.grid {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .main-div {
+        order: 2;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 20px;
+        overflow-wrap: anywhere;
+    }
+
+    .contact {
+        order: 1;
+        position: static;
+        width: 300px;
+        max-width: 90%;
+        margin: 20px auto;
+        padding: 25px 15px;
+    }
+}
 }
