@@ -208,10 +208,16 @@ td:hover {
     right: 20px;
     width: 270px;
     padding: 25px 15px;
+    background-color: #FFFFFF;
+    color: #000000;
+    border: 1px solid #f21e0f;
+}
 
-    background-color: #333333;
-    color: #FFFFFF;
-    border: 2px solid currentColor;
+.contact:hover {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    border-color: #f21e0f;
+}
     border-radius: 0;
 
     font-family: "Times New Roman", Times, serif;
@@ -255,9 +261,7 @@ td:hover {
     font-weight: 700;
 }
 
-.contact a:hover {
-    text-decoration: underline;
-}
+
 
 /* Business card hover color */
 
@@ -437,14 +441,4 @@ td:hover {
     }
 }
 
-.contact {
-    background-color: #FFFFFF;
-    color: #000000;
-    border: 2px solid #f21e0f;
-}
 
-.contact:hover {
-    background-color: #FFFFFF !important;
-    color: #000000 !important;
-    border-color: #f21e0f;
-}
