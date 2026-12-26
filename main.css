@@ -438,3 +438,12 @@ font-family: Helvetica, Arial, sans-serif;
         cursor: grabbing;
     }
 }
+
+@media (max-width: 1024px) {
+    body.grid > .contact.at-bottom:not(.floating) {
+        position: static !important;
+        order: 99 !important;
+        margin: 30px auto 20px !important;
+        transform: none;
+    }
+}
