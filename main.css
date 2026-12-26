@@ -477,3 +477,482 @@ td:hover {
         max-width: 100%;
     }
 }
+/*! normalize.css v8.0.1 | MIT License */
+
+/* Global settings */
+
+:root {
+    --line-height: 1.35;
+    --line-height-space: calc(var(--line-height) * 1em);
+    --link-color: #171717;
+    --accent-color: #f21e0f;
+    --card-hover-color: #ff392b;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    border: 0 solid #e2e8f0;
+}
+
+html {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1.25rem;
+    line-height: var(--line-height);
+    color: #171717;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    padding: 1.25rem;
+    min-height: 100vh;
+    background-color: #faf9f6;
+}
+
+main {
+    display: block;
+}
+
+figure,
+h1,
+p,
+ul {
+    margin: 0;
+}
+
+p,
+a {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+small {
+    font-size: .85rem;
+    line-height: var(--line-height);
+}
+
+/* Links */
+
+a,
+a:visited,
+p a {
+    color: var(--link-color);
+    background-color: transparent;
+    text-decoration: none;
+}
+
+a:hover,
+a:active,
+p a:hover {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+.main-div p:hover i {
+    font-style: normal;
+}
+
+/* Lists */
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+ul li {
+    position: relative;
+    padding-left: var(--line-height-space);
+}
+
+ul li::before {
+    content: "\2013";
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* Images and captions */
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+figcaption {
+    margin-top: calc(.25 * var(--line-height-space));
+}
+
+/* Spacing utilities */
+
+.underline {
+    text-decoration: underline;
+}
+
+.d-inline-flex {
+    display: inline-flex;
+}
+
+.mb-1 {
+    margin-bottom: .25rem;
+}
+
+.mb-2 {
+    margin-bottom: .5rem;
+}
+
+.mt-1 {
+    margin-top: 1rem;
+}
+
+/* Section headings */
+
+.main-div p.mb-1 {
+    border-top: 1px solid #171717;
+    padding-top: 10px;
+    margin-bottom: 1.5rem;
+}
+
+.main-div > p {
+    margin-bottom: 1rem;
+}
+
+/* Footer */
+
+footer p,
+p.footer {
+    margin-bottom: 0;
+}
+
+.main-div footer {
+    margin-top: 3rem;
+}
+
+.main-div footer p {
+    margin-bottom: 1rem;
+}
+
+/* Article pages */
+
+main.main-div figure {
+    margin: 2rem 0;
+}
+
+main.main-div figure:first-child {
+    margin-top: 0;
+}
+
+main.main-div img {
+    width: 100%;
+}
+
+main.main-div figcaption {
+    font-style: italic;
+    font-size: .9em;
+    line-height: 1.5;
+    margin-top: .75rem;
+}
+
+main.main-div h1 {
+    margin-bottom: .75rem;
+}
+
+main.main-div p {
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+main.main-div .byline {
+    margin-bottom: 1.5rem;
+}
+
+main.main-div .source {
+    font-size: .85em;
+    margin-top: 2rem;
+}
+
+main.main-div .source a {
+    font-size: inherit;
+}
+
+/* Tables */
+
+table {
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid black;
+}
+
+th:hover,
+td:hover {
+    filter: invert(100%);
+    cursor: pointer;
+}
+
+/* Business card */
+
+.contact {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+
+    width: fit-content;
+    max-width: 100%;
+    padding: 15px 8px;
+
+    background-color: #FFFFFF;
+    color: #000000;
+    border: 2px solid var(--accent-color);
+    border-radius: 0;
+
+    font-family: "Times New Roman", Times, serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 1.1;
+    text-align: center;
+    letter-spacing: 0;
+
+    -webkit-text-size-adjust: 100%;
+
+    box-shadow: 5px 5px 0 #b9b6b0;
+    z-index: 1000;
+
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+/* Business card typography */
+
+.contact p,
+.contact a,
+.contact a:visited,
+.contact a:hover,
+.contact a:active,
+.contact strong {
+    font-family: "Times New Roman", Times, serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    text-align: center;
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+/* Tight spacing between contact details */
+
+.contact p {
+    margin: 0;
+    line-height: 1.1;
+}
+
+.contact a {
+    margin: 0;
+}
+
+/* Name */
+
+.contact p:first-child {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0;
+    margin-top: 5px;
+    margin-bottom: 8px;
+}
+
+/* City */
+
+.contact strong {
+    font-weight: 400;
+}
+
+/* Business card hover */
+
+@media (hover: hover) {
+
+    .contact:hover {
+        background-color: var(--card-hover-color) !important;
+        border-color: var(--accent-color);
+        color: #FFFFFF !important;
+    }
+
+    .contact:hover p,
+    .contact:hover a,
+    .contact:hover strong {
+        color: #FFFFFF !important;
+    }
+
+    .contact a:hover {
+        text-decoration: underline;
+    }
+}
+
+/* Desktop layout */
+
+@media (min-width: 1025px) {
+
+    body {
+        background-size: 40%;
+        background-position: center;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        column-gap: calc(1.5 * var(--line-height-space));
+    }
+
+    .grid > * {
+        margin-bottom: 0;
+    }
+
+    .grid > .main-div {
+        grid-column-end: span 6;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        max-width: 680px;
+    }
+
+    body.grid:has(> main.main-div) {
+        grid-template-columns:
+            minmax(0, 36rem)
+            minmax(0, 16rem);
+        justify-content: center;
+        align-content: start;
+    }
+
+    body.grid > main.main-div {
+        grid-column: 1;
+        display: block;
+    }
+
+    body.grid > main.main-div + footer {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: start;
+        margin-top: 1rem;
+        padding: 0;
+        border-top: 0;
+    }
+}
+
+/* Mobile and tablet layout */
+
+@media (max-width: 1024px) {
+
+    body {
+        overflow-x: clip;
+    }
+
+    body.grid {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 36rem;
+        margin: 0 auto;
+    }
+
+    .main-div {
+        order: 2;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 20px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Mobile business card */
+
+    .contact {
+        order: 1;
+        position: static;
+
+        width: fit-content;
+        max-width: 100%;
+        padding: 15px 8px;
+        margin: 25px auto 35px;
+
+        flex-shrink: 0;
+
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+
+        cursor: grab;
+        transform-origin: center;
+
+        transition: transform 0.5s cubic-bezier(
+            .22, 1, .36, 1
+        );
+
+        will-change: transform;
+    }
+
+    /* Floating card */
+
+    body.grid > .contact.floating {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: auto !important;
+        bottom: auto !important;
+        margin: 0 !important;
+        z-index: 999999 !important;
+        order: 0 !important;
+        pointer-events: auto;
+        will-change: transform;
+    }
+
+    /* Card being dragged */
+
+    .contact.dragging {
+        transition: none !important;
+        cursor: grabbing;
+    }
+
+    /* Card after a downward flick */
+
+    body.grid > .contact.at-bottom:not(.floating) {
+        position: static !important;
+        order: 99 !important;
+        margin: 30px auto 20px !important;
+        transform: none;
+    }
+
+    main.main-div + footer {
+        order: 3;
+        margin-top: 2rem;
+        padding: 1.5rem 0;
+    }
+}
+
+/* Small mobile screens */
+
+@media (max-width: 575px) {
+
+    body {
+        background-size: 80%;
+    }
+
+    .main-div {
+        padding: 0;
+    }
+}
+
+@media (max-width: 1024px) {
+    .contact {
+        width: 100%;
+        max-width: 100%;
+    }
+}
