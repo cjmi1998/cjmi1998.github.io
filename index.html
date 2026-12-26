@@ -6,7 +6,7 @@
 
   <title>Carina Imbornone</title>
 
-  <link rel="stylesheet" type="text/css" href="main.css?v=4">
+  <link rel="stylesheet" type="text/css" href="main.css?v=6">
   <style>
     @media screen and (max-width: 1024px) {
 
@@ -106,7 +106,6 @@
 
     const businessCard = document.querySelector(".contact");
 
-    // Randomize colors on page load
     const randomColor = colors[
         Math.floor(Math.random() * colors.length)
     ];
@@ -114,66 +113,87 @@
     businessCard.style.backgroundColor = randomColor.background;
     businessCard.style.color = randomColor.text;
 
-    // Swipe animation
     let startX = 0;
     let distance = 0;
+    let animating = false;
 
     businessCard.addEventListener("touchstart", (e) => {
+        if (animating) return;
+
         startX = e.touches[0].clientX;
         distance = 0;
+
+        businessCard.style.transition = "none";
         businessCard.classList.add("dragging");
     }, { passive: true });
 
     businessCard.addEventListener("touchmove", (e) => {
+        if (animating) return;
+
         distance = e.touches[0].clientX - startX;
 
-        const rotation = distance / 15;
-
         businessCard.style.transform =
-            `translateX(${distance * 0.6}px) rotate(${rotation}deg)`;
+            `translateX(${distance * 0.6}px)
+             rotate(${distance / 15}deg)`;
     }, { passive: true });
 
-  function resetCard(e) {
-    if (!dragging) return;
+    function resetCard(e) {
+        if (animating) return;
 
-    dragging = false;
-    card.classList.remove("dragging");
+        businessCard.classList.remove("dragging");
 
-    const distance = e.clientX - startX;
+        if (
+            e.type === "touchend" &&
+            window.innerWidth <= 1024 &&
+            Math.abs(distance) > 80 &&
+            !businessCard.classList.contains("at-bottom")
+        ) {
+            animating = true;
 
-    if (
-        e.type === "pointerup" &&
-        window.innerWidth <= 1024 &&
-        Math.abs(distance) > 80 &&
-        !card.classList.contains("at-bottom")
-    ) {
-        const direction = Math.sign(distance);
+            const direction = Math.sign(distance);
 
-        card.style.transition =
-            "transform 0.35s ease-in, opacity 0.35s ease-in";
+            businessCard.style.transition =
+                "transform 0.35s ease-in, opacity 0.35s ease-in";
 
-        card.style.transform =
-            `translateX(${direction * window.innerWidth}px)
-             rotate(${direction * 25}deg)`;
+            businessCard.style.transform =
+                `translateX(${direction * window.innerWidth}px)
+                 rotate(${direction * 25}deg)`;
 
-        card.style.opacity = "0";
+            businessCard.style.opacity = "0";
 
-        setTimeout(() => {
-            card.style.transition = "none";
-            card.classList.add("at-bottom");
-            card.style.transform = "translateY(-40px)";
-            card.getBoundingClientRect();
+            setTimeout(() => {
+                businessCard.style.transition = "none";
+                businessCard.classList.add("at-bottom");
 
-            card.style.transition =
-                "transform 0.5s ease-out, opacity 0.5s ease-out";
+                businessCard.style.transform =
+                    "translateY(-40px) rotate(8deg)";
 
-            card.style.transform = "translateY(0)";
-            card.style.opacity = "1";
-        }, 350);
+                businessCard.getBoundingClientRect();
 
-    } else {
-        card.style.transform = "translateX(0) rotate(0)";
-}
+                businessCard.style.transition =
+                    "transform 0.5s ease-out, opacity 0.5s ease-out";
+
+                businessCard.style.transform =
+                    "translateY(0) rotate(0deg)";
+
+                businessCard.style.opacity = "1";
+
+                setTimeout(() => {
+                    animating = false;
+                    businessCard.style.transition = "";
+                }, 500);
+
+            }, 350);
+
+        } else {
+            businessCard.style.transition =
+                "transform 0.5s cubic-bezier(.22, 1, .36, 1)";
+
+            businessCard.style.transform =
+                "translateX(0) rotate(0)";
+        }
+
+        distance = 0;
     }
 
     businessCard.addEventListener("touchend", resetCard);
