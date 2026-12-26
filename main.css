@@ -209,9 +209,9 @@ td:hover {
     width: 270px;
     padding: 25px 15px;
 
-background-color: #333333;
-color: #FFFFFF;
-border: 2px solid currentColor;
+    background-color: #333333;
+    color: #FFFFFF;
+    border: 2px solid currentColor;
     border-radius: 0;
 
     font-family: "Times New Roman", Times, serif;
@@ -222,10 +222,11 @@ border: 2px solid currentColor;
     text-align: center;
     letter-spacing: 0;
 
+    -webkit-text-size-adjust: 100%;
+
     box-shadow: 3px 4px 8px rgba(0, 0, 0, 0.15);
     z-index: 1000;
 }
-
 
 .contact p,
 .contact a,
@@ -257,6 +258,16 @@ border: 2px solid currentColor;
 
 .contact a:hover {
     text-decoration: underline;
+}
+
+/* Business card hover color */
+
+@media (hover: hover) {
+
+    .contact:hover {
+        background-color: #f21e0f;
+        color: #FFFFFF;
+    }
 }
 
 /* Desktop layout */
@@ -352,10 +363,28 @@ border: 2px solid currentColor;
 
         cursor: grab;
         transform-origin: center;
+
         transition: transform 0.5s cubic-bezier(
             .22, 1, .36, 1
         );
+
         will-change: transform;
+    }
+
+    /* Mobile card font */
+
+    .contact,
+    .contact p,
+    .contact a,
+    .contact strong {
+        font-family: "Times New Roman", Times, serif !important;
+        font-style: italic !important;
+        font-size: 15px;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    .contact strong {
+        font-weight: 700;
     }
 
     /* Floating card */
@@ -407,12 +436,4 @@ border: 2px solid currentColor;
     .main-div {
         padding: 0;
     }
-}
-
-.contact:hover {
-    color: #f21e0f !important;
-}
-
-.contact:hover a {
-    color: inherit;
 }
