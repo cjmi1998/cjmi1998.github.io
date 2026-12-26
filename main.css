@@ -85,7 +85,9 @@ a:hover, a:active {
    
 }
 
-
+.main-div p:hover i {
+    font-style: normal;
+}
 
 img {
     display: block;
