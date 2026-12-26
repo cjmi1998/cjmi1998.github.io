@@ -341,4 +341,20 @@ th:hover, td:hover {
         margin: 20px auto;
         max-width: 95%;
     }
+    @media (max-width: 768px) {
+    .contact {
+        position: static;
+        width: 100%;
+        max-width: 300px;
+        margin: 20px auto;
+        padding: 20px 15px;
+        box-sizing: border-box;
+    }
+
+    .contact p,
+    .contact a {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+}
 }
