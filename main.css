@@ -29,7 +29,7 @@ body {
     margin: 0;
     padding: 1.25rem;
     min-height: 100vh;
-    background-color: #faf9f6;
+    background-color: #FFFFFF;
 }
 
 main {
@@ -131,8 +131,8 @@ figcaption {
 /* Section headings */
 
 .main-div p.mb-1 {
-    border-top: 1px solid #171717;
-    padding-top: 10px;
+    border: none;
+    padding-top: 0;
     margin-bottom: 1.5rem;
 }
 
@@ -241,7 +241,7 @@ td:hover {
 
     -webkit-text-size-adjust: 100%;
 
-    box-shadow: 5px 5px 0 #b9b6b0;
+    box-shadow: none;
     z-index: 1000;
 
     transition: background-color 0.2s ease,
