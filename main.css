@@ -214,6 +214,7 @@ td:hover {
     border: 2px solid currentColor;
     border-radius: 0;
 
+    font-family: "Playwrite FR Trad Guides", cursive;
     text-align: center;
 
     box-shadow: 3px 4px 8px rgba(0, 0, 0, 0.15);
@@ -221,31 +222,28 @@ td:hover {
 }
 
 .contact p,
-.contact a {
-    font-size: 13.5px;
-    font-weight: bold;
-    line-height: 1.1;
-    letter-spacing: .3px;
-    color: inherit;
-    margin: 2px 0;
-    text-decoration: none;
-    overflow-wrap: anywhere;
-
- .contact,
-.contact p,
 .contact a,
+.contact a:visited,
+.contact a:hover,
+.contact a:active,
 .contact strong {
     font-family: "Playwrite FR Trad Guides", cursive;
     font-weight: 400;
     font-style: normal;
-    font-size: 15px;
-    line-height: 1.3;
+    font-size: 13.5px;
+    line-height: 1.5;
     letter-spacing: 0;
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
 }
 
 .contact p {
-    margin: 3px 0;
+    margin: 2px 0;
 }
+
+.contact a {
+    margin: 0;
 }
 
 .contact a:hover {
@@ -305,6 +303,10 @@ td:hover {
 
 @media (max-width: 1024px) {
 
+    body {
+        overflow-x: clip;
+    }
+
     body.grid {
         display: flex;
         flex-direction: column;
@@ -323,6 +325,8 @@ td:hover {
         overflow-wrap: anywhere;
     }
 
+    /* Initial card position */
+
     .contact {
         order: 1;
         position: static;
@@ -330,18 +334,50 @@ td:hover {
         max-width: 90%;
         margin: 20px auto;
         padding: 25px 15px;
+        flex-shrink: 0;
 
-        touch-action: pan-y;
+        touch-action: none;
         user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+
+        cursor: grab;
         transform-origin: center;
-        transition: transform .5s cubic-bezier(
+        transition: transform 0.5s cubic-bezier(
             .22, 1, .36, 1
         );
         will-change: transform;
     }
 
+    /* Floating card */
+
+    body.grid > .contact.floating {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: auto !important;
+        bottom: auto !important;
+        margin: 0 !important;
+        z-index: 999999 !important;
+        order: 0 !important;
+        pointer-events: auto;
+        will-change: transform;
+    }
+
+    /* Card being dragged */
+
     .contact.dragging {
-        transition: none;
+        transition: none !important;
+        cursor: grabbing;
+    }
+
+    /* Card after a downward flick */
+
+    body.grid > .contact.at-bottom:not(.floating) {
+        position: static !important;
+        order: 99 !important;
+        margin: 30px auto 20px !important;
+        transform: none;
     }
 
     main.main-div + footer {
@@ -363,102 +399,3 @@ td:hover {
         padding: 0;
     }
 }
-
-.contact {
-    border: 2px solid currentColor;
-}
-
-.contact,
-.contact p,
-.contact a {
-    font-family: Helvetica, Arial, sans-serif;
-}
-
-@media (max-width: 1024px) {
-    body {
-        overflow-x: clip;
-    }
-
-    .contact {
-        touch-action: pan-y;
-        user-select: none;
-        transform-origin: center;
-        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-        will-change: transform;
-    }
-
-    .contact.dragging {
-        transition: none;
-    }
-}
-
-@media (max-width: 1024px) {
-    .contact.at-bottom {
-        order: 99 !important;
-        margin: 30px auto 20px !important;
-    }
-}
-
-@media (max-width: 1024px) {
-    .contact {
-        touch-action: none;
-        user-select: none;
-        -webkit-user-select: none;
-        -webkit-touch-callout: none;
-        cursor: grab;
-    }
-
-    body.grid > .contact.floating {
-        position: fixed !important;
-        inset: auto !important;
-        top: 0 !important;
-        left: 0 !important;
-        margin: 0 !important;
-        z-index: 9999;
-        will-change: transform;
-    }
-
-    .contact.dragging {
-        transition: none !important;
-        cursor: grabbing;
-    }
-}
-@media (max-width: 1024px) {
-    .contact {
-        touch-action: none;
-        user-select: none;
-        -webkit-user-select: none;
-        -webkit-touch-callout: none;
-        cursor: grab;
-    }
-
-    body.grid > .contact.floating {
-        position: fixed !important;
-        top: 0 !important;
-        left: 0 !important;
-        right: auto !important;
-        bottom: auto !important;
-        margin: 0 !important;
-        z-index: 999999 !important;
-        order: 0 !important;
-        pointer-events: auto;
-        will-change: transform;
-    }
-
-    .contact.dragging {
-        transition: none !important;
-        cursor: grabbing;
-    }
-}
-
-@media (max-width: 1024px) {
-    body.grid > .contact.at-bottom:not(.floating) {
-        position: static !important;
-        order: 99 !important;
-        margin: 30px auto 20px !important;
-        transform: none;
-    }
-}
-
-
-
