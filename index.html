@@ -133,11 +133,48 @@
             `translateX(${distance * 0.6}px) rotate(${rotation}deg)`;
     }, { passive: true });
 
-    function resetCard() {
-        businessCard.classList.remove("dragging");
-        businessCard.style.transform =
-            "translateX(0px) rotate(0deg)";
-        distance = 0;
+  function resetCard(e) {
+    if (!dragging) return;
+
+    dragging = false;
+    card.classList.remove("dragging");
+
+    const distance = e.clientX - startX;
+
+    if (
+        e.type === "pointerup" &&
+        window.innerWidth <= 1024 &&
+        Math.abs(distance) > 80 &&
+        !card.classList.contains("at-bottom")
+    ) {
+        const direction = Math.sign(distance);
+
+        card.style.transition =
+            "transform 0.35s ease-in, opacity 0.35s ease-in";
+
+        card.style.transform =
+            `translateX(${direction * window.innerWidth}px)
+             rotate(${direction * 25}deg)`;
+
+        card.style.opacity = "0";
+
+        setTimeout(() => {
+            card.style.transition = "none";
+            card.classList.add("at-bottom");
+            card.style.transform = "translateY(-40px)";
+            card.getBoundingClientRect();
+
+            card.style.transition =
+                "transform 0.5s ease-out, opacity 0.5s ease-out";
+
+            card.style.transform = "translateY(0)";
+            card.style.opacity = "1";
+        }, 350);
+
+    } else {
+        card.style.transform = "translateX(0) rotate(0)";
+    }
+}
     }
 
     businessCard.addEventListener("touchend", resetCard);
