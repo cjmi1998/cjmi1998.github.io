@@ -221,21 +221,27 @@ td:hover {
     z-index: 1000;
 }
 
-.contact p,
-.contact a,
-.contact a:visited,
-.contact a:hover,
-.contact a:active,
-.contact strong {
-    font-family: "Playwrite FR Trad Guides", cursive;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 13.5px;
-    line-height: 1.5;
-    letter-spacing: 0;
+
     color: inherit;
     text-decoration: none;
     overflow-wrap: anywhere;
+}
+
+.contact,
+.contact p,
+.contact a,
+.contact strong {
+    font-family: "Edu VIC WA NT Hand", cursive;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+    font-size: 15px;
+    line-height: 1.3;
+    letter-spacing: 0;
+}
+
+.contact strong {
+    font-weight: 700;
 }
 
 .contact p {
