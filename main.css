@@ -408,3 +408,11 @@ border: 2px solid currentColor;
         padding: 0;
     }
 }
+
+.contact:hover {
+    color: #f21e0f !important;
+}
+
+.contact:hover a {
+    color: inherit;
+}
