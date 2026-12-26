@@ -209,9 +209,9 @@ td:hover {
     width: 270px;
     padding: 25px 15px;
 
-    background-color: slategray;
-    color: black;
-    border: 2px solid currentColor;
+background-color: #333333;
+color: #FFFFFF;
+border: 2px solid currentColor;
     border-radius: 0;
 
     font-family: "Times New Roman", Times, serif;
@@ -225,6 +225,7 @@ td:hover {
     box-shadow: 3px 4px 8px rgba(0, 0, 0, 0.15);
     z-index: 1000;
 }
+
 
 .contact p,
 .contact a,
