@@ -215,7 +215,6 @@ td:hover {
     border-radius: 0;
 
     font-family: "Times New Roman", Times, serif;
-    font-style: italic;
     font-weight: 400;
     font-size: 15px;
     line-height: 1.2;
@@ -265,7 +264,8 @@ td:hover {
 @media (hover: hover) {
 
     .contact:hover {
-        background-color: #f21e0f !important;
+        background-color: #780606 !important;
+       
         color: #FFFFFF !important;
     }
 }
