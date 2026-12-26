@@ -218,7 +218,7 @@
             velocityY = 0;
         }
 
-        // Downward flick: send the card beneath all text.
+        // Downward flick: fall beneath all text.
 
         if (
             velocityY > 0.45 &&
@@ -227,7 +227,7 @@
             animating = true;
 
             card.style.transition =
-                "transform 0.4s ease-in, opacity 0.4s ease-in";
+                "transform 0.65s ease-in, opacity 0.65s ease-in";
 
             card.style.transform =
                 `translate3d(${x}px, ${window.innerHeight + 100}px, 0)
@@ -244,12 +244,12 @@
                 card.style.color = randomColor.text;
 
                 animating = false;
-            }, 400);
+            }, 650);
 
             return;
         }
 
-        // Otherwise, project the momentum toward a corner.
+        // Otherwise, project momentum toward a corner.
 
         const projectedX = x + velocityX * 200;
         const projectedY = y + velocityY * 200;
