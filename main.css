@@ -214,7 +214,7 @@ td:hover {
     border: 2px solid currentColor;
     border-radius: 0;
 
-    font-family: 'Times New Roman', Times, serif;
+font-family: Helvetica, Arial, sans-serif;
     text-align: center;
 
     box-shadow: 3px 4px 8px rgba(0, 0, 0, 0.15);
@@ -223,7 +223,7 @@ td:hover {
 
 .contact p,
 .contact a {
-    font-family: 'Times New Roman', Times, serif;
+font-family: Helvetica, Arial, sans-serif;
     font-size: 12px;
     font-weight: bold;
     line-height: 1.5;
