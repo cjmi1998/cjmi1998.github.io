@@ -104,102 +104,182 @@
         { background: "#B51D35", text: "#FFEBC1" }
     ];
 
-    const businessCard = document.querySelector(".contact");
+    const card = document.querySelector(".contact");
 
-    const randomColor = colors[
-        Math.floor(Math.random() * colors.length)
-    ];
+    const randomColor =
+        colors[Math.floor(Math.random() * colors.length)];
 
-    businessCard.style.backgroundColor = randomColor.background;
-    businessCard.style.color = randomColor.text;
+    card.style.backgroundColor = randomColor.background;
+    card.style.color = randomColor.text;
+
+    let dragging = false;
+    let moved = false;
+    let pointerId = null;
 
     let startX = 0;
-    let distance = 0;
-    let animating = false;
+    let startY = 0;
+    let offsetX = 0;
+    let offsetY = 0;
 
-    businessCard.addEventListener("touchstart", (e) => {
-        if (animating) return;
+    let x = 0;
+    let y = 0;
 
-        startX = e.touches[0].clientX;
-        distance = 0;
+    let lastX = 0;
+    let lastY = 0;
+    let lastTime = 0;
 
-        businessCard.style.transition = "none";
-        businessCard.classList.add("dragging");
-    }, { passive: true });
+    let velocityX = 0;
+    let velocityY = 0;
 
-    businessCard.addEventListener("touchmove", (e) => {
-        if (animating) return;
+    card.addEventListener("pointerdown", (e) => {
+        if (window.innerWidth > 1024 || !e.isPrimary) return;
+        if (e.button !== 0) return;
 
-        distance = e.touches[0].clientX - startX;
+        const rect = card.getBoundingClientRect();
 
-        businessCard.style.transform =
-            `translateX(${distance * 0.6}px)
-             rotate(${distance / 15}deg)`;
-    }, { passive: true });
+        startX = e.clientX;
+        startY = e.clientY;
 
-    function resetCard(e) {
-        if (animating) return;
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
 
-        businessCard.classList.remove("dragging");
+        x = rect.left;
+        y = rect.top;
 
-        if (
-            e.type === "touchend" &&
-            window.innerWidth <= 1024 &&
-            Math.abs(distance) > 80 &&
-            !businessCard.classList.contains("at-bottom")
-        ) {
-            animating = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        lastTime = performance.now();
 
-            const direction = Math.sign(distance);
+        velocityX = 0;
+        velocityY = 0;
 
-            businessCard.style.transition =
-                "transform 0.35s ease-in, opacity 0.35s ease-in";
+        dragging = true;
+        moved = false;
+        pointerId = e.pointerId;
+    });
 
-            businessCard.style.transform =
-                `translateX(${direction * window.innerWidth}px)
-                 rotate(${direction * 25}deg)`;
+    window.addEventListener("pointermove", (e) => {
+        if (!dragging || e.pointerId !== pointerId) return;
 
-            businessCard.style.opacity = "0";
+        const distance = Math.hypot(
+            e.clientX - startX,
+            e.clientY - startY
+        );
 
-            setTimeout(() => {
-                businessCard.style.transition = "none";
-                businessCard.classList.add("at-bottom");
+        if (!moved && distance < 6) return;
 
-                businessCard.style.transform =
-                    "translateY(-40px) rotate(8deg)";
+        if (!moved) {
+            moved = true;
 
-                businessCard.getBoundingClientRect();
-
-                businessCard.style.transition =
-                    "transform 0.5s ease-out, opacity 0.5s ease-out";
-
-                businessCard.style.transform =
-                    "translateY(0) rotate(0deg)";
-
-                businessCard.style.opacity = "1";
-
-                setTimeout(() => {
-                    animating = false;
-                    businessCard.style.transition = "";
-                }, 500);
-
-            }, 350);
-
-        } else {
-            businessCard.style.transition =
-                "transform 0.5s cubic-bezier(.22, 1, .36, 1)";
-
-            businessCard.style.transform =
-                "translateX(0) rotate(0)";
+            card.classList.add("floating", "dragging");
+            card.style.transition = "none";
+            card.setPointerCapture(e.pointerId);
         }
 
-        distance = 0;
+        const now = performance.now();
+        const dt = Math.max(now - lastTime, 1);
+
+        velocityX = (e.clientX - lastX) / dt;
+        velocityY = (e.clientY - lastY) / dt;
+
+        x = e.clientX - offsetX;
+        y = e.clientY - offsetY;
+
+        const rotation = Math.max(
+            -12,
+            Math.min(12, velocityX * 5)
+        );
+
+        card.style.transform =
+            `translate3d(${x}px, ${y}px, 0)
+             rotate(${rotation}deg)`;
+
+        lastX = e.clientX;
+        lastY = e.clientY;
+        lastTime = now;
+    });
+
+    function releaseCard(e) {
+        if (!dragging || e.pointerId !== pointerId) return;
+
+        dragging = false;
+        pointerId = null;
+
+        if (!moved) return;
+
+        card.classList.remove("dragging");
+
+        // Remove momentum if the finger stopped moving.
+        if (
+            performance.now() - lastTime > 100 ||
+            e.type === "pointercancel"
+        ) {
+            velocityX = 0;
+            velocityY = 0;
+        }
+
+        // Project the direction of the flick.
+        const projectedX = x + velocityX * 200;
+        const projectedY = y + velocityY * 200;
+
+        const padding = 15;
+
+        const right = Math.max(
+            padding,
+            window.innerWidth - card.offsetWidth - padding
+        );
+
+        const bottom = Math.max(
+            padding,
+            window.innerHeight - card.offsetHeight - padding
+        );
+
+        // Snap to the nearest projected corner.
+        x = projectedX + card.offsetWidth / 2
+            < window.innerWidth / 2
+            ? padding
+            : right;
+
+        y = projectedY + card.offsetHeight / 2
+            < window.innerHeight / 2
+            ? padding
+            : bottom;
+
+        card.style.transition =
+            "transform 0.65s cubic-bezier(.22, 1, .36, 1)";
+
+        card.style.transform =
+            `translate3d(${x}px, ${y}px, 0) rotate(0deg)`;
     }
 
-    businessCard.addEventListener("touchend", resetCard);
-    businessCard.addEventListener("touchcancel", resetCard);
+    window.addEventListener("pointerup", releaseCard);
+    window.addEventListener("pointercancel", releaseCard);
+
+    // Prevent links from opening accidentally after a flick.
+    card.addEventListener("click", (e) => {
+        if (moved) {
+            e.preventDefault();
+            moved = false;
+        }
+    }, true);
+
+    card.addEventListener("dragstart", (e) => {
+        e.preventDefault();
+    });
+
+    // Reset when switching between desktop and mobile.
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 1024) {
+            dragging = false;
+            moved = false;
+            pointerId = null;
+
+            card.classList.remove("floating", "dragging");
+            card.style.transform = "";
+            card.style.transition = "";
+        }
+    });
 </script>
-    
 
 </body>
 </html>
