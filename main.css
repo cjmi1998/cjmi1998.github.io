@@ -224,12 +224,12 @@ font-family: Helvetica, Arial, sans-serif;
 .contact p,
 .contact a {
 font-family: Helvetica, Arial, sans-serif;
-    font-size: 15px;
+    font-size: 13.5px;
     font-weight: bold;
     line-height: 1.1;
     letter-spacing: .3px;
     color: inherit;
-    margin: 3px 0;
+    margin: 2px 0;
     text-decoration: none;
     overflow-wrap: anywhere;
 
