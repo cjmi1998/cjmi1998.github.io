@@ -327,7 +327,7 @@ main.main-div .source a { font-size: inherit; }
 .contact a {
     font-family: Helvetica, sans-serif;
     font-size: 15px;
-    line-height: 1.5;
+    line-height: 1;
     letter-spacing: 0.3px;
     color: inherit;
     margin: 3px 0;
