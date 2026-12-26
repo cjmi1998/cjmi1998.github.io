@@ -91,31 +91,43 @@
         <p><a href="https://www.instagram.com/carinajmi/" target="_blank">@carinajmi</a></p>
     </div>
 
-    <script>
-       const colors = [
-    { background: "#E2F23B", text: "#50145F" },
-    { background: "#FFA8CA", text: "#850D23" },
-    { background: "#2034C4", text: "#FFF09A" },
-    { background: "#53F58A", text: "#102451" },
-    { background: "#A4D5FA", text: "#922418" },
-    { background: "#3B2018", text: "#A4D5FA" },
-    { background: "#104936", text: "#FFA8CA" },
-    { background: "#B51D35", text: "#FFEBC1" }
-];
 
-        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+<script>
+    const colors = [
+        { background: "#E2F23B", text: "#50145F" },
+        { background: "#FFA8CA", text: "#850D23" },
+        { background: "#2034C4", text: "#FFF09A" },
+        { background: "#53F58A", text: "#102451" },
+        { background: "#A4D5FA", text: "#922418" },
+        { background: "#3B2018", text: "#A4D5FA" },
+        { background: "#104936", text: "#FFA8CA" },
+        { background: "#B51D35", text: "#FFEBC1" }
+    ];
 
-        const card = document.querySelector(".contact");
+    const businessCard = document.querySelector(".contact");
 
-        card.style.backgroundColor = randomColor.background;
-        card.style.color = randomColor.text;
-    
-       }, { passive: true });
+    // Randomize colors on page load
+    const randomColor = colors[
+        Math.floor(Math.random() * colors.length)
+    ];
+
+    businessCard.style.backgroundColor = randomColor.background;
+    businessCard.style.color = randomColor.text;
+
+    // Swipe animation
+    let startX = 0;
+    let distance = 0;
+
+    businessCard.addEventListener("touchstart", (e) => {
+        startX = e.touches[0].clientX;
+        distance = 0;
+        businessCard.classList.add("dragging");
+    }, { passive: true });
 
     businessCard.addEventListener("touchmove", (e) => {
         distance = e.touches[0].clientX - startX;
 
-        let rotation = distance / 15;
+        const rotation = distance / 15;
 
         businessCard.style.transform =
             `translateX(${distance * 0.6}px) rotate(${rotation}deg)`;
