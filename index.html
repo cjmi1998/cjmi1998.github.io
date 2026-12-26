@@ -88,6 +88,7 @@
 
     let dragging = false;
     let moved = false;
+    let animating = false;
     let pointerId = null;
 
     let startX = 0;
@@ -105,9 +106,14 @@
     let velocityX = 0;
     let velocityY = 0;
 
+    let animationTimer;
+
+    // Pick up the card.
+
     card.addEventListener("pointerdown", (e) => {
-        if (window.innerWidth > 1024 || !e.isPrimary) return;
-        if (e.button !== 0) return;
+        if (window.innerWidth > 1024) return;
+        if (!e.isPrimary || e.button !== 0) return;
+        if (animating) return;
 
         const rect = card.getBoundingClientRect();
 
@@ -132,6 +138,8 @@
         pointerId = e.pointerId;
     });
 
+    // Make the card follow the finger.
+
     window.addEventListener("pointermove", (e) => {
         if (!dragging || e.pointerId !== pointerId) return;
 
@@ -145,20 +153,21 @@
         if (!moved) {
             moved = true;
 
-          const width = card.getBoundingClientRect().width;
+            const width = card.getBoundingClientRect().width;
 
-card.style.width = `${width}px`;
-card.classList.remove("at-bottom");
-card.classList.add("floating", "dragging");
+            card.classList.remove("at-bottom");
+            card.classList.add("floating", "dragging");
 
-card.style.position = "fixed";
-card.style.top = "0";
-card.style.left = "0";
-card.style.right = "auto";
-card.style.bottom = "auto";
-card.style.margin = "0";
-card.style.zIndex = "999999";
+            card.style.width = `${width}px`;
+            card.style.position = "fixed";
+            card.style.top = "0";
+            card.style.left = "0";
+            card.style.right = "auto";
+            card.style.bottom = "auto";
+            card.style.margin = "0";
+            card.style.zIndex = "999999";
             card.style.transition = "none";
+
             card.setPointerCapture(e.pointerId);
         }
 
@@ -185,6 +194,8 @@ card.style.zIndex = "999999";
         lastTime = now;
     });
 
+    // Release or flick the card.
+
     function releaseCard(e) {
         if (!dragging || e.pointerId !== pointerId) return;
 
@@ -195,7 +206,10 @@ card.style.zIndex = "999999";
 
         card.classList.remove("dragging");
 
-        // Remove momentum if the finger stopped moving.
+        if (card.hasPointerCapture(e.pointerId)) {
+            card.releasePointerCapture(e.pointerId);
+        }
+
         if (
             performance.now() - lastTime > 100 ||
             e.type === "pointercancel"
@@ -204,7 +218,39 @@ card.style.zIndex = "999999";
             velocityY = 0;
         }
 
-        // Project the direction of the flick.
+        // Downward flick: send the card beneath all text.
+
+        if (
+            velocityY > 0.45 &&
+            velocityY > Math.abs(velocityX)
+        ) {
+            animating = true;
+
+            card.style.transition =
+                "transform 0.4s ease-in, opacity 0.4s ease-in";
+
+            card.style.transform =
+                `translate3d(${x}px, ${window.innerHeight + 100}px, 0)
+                 rotate(12deg)`;
+
+            card.style.opacity = "0";
+
+            animationTimer = setTimeout(() => {
+                card.classList.remove("floating", "dragging");
+                card.classList.add("at-bottom");
+
+                card.style.cssText = "";
+                card.style.backgroundColor = randomColor.background;
+                card.style.color = randomColor.text;
+
+                animating = false;
+            }, 400);
+
+            return;
+        }
+
+        // Otherwise, project the momentum toward a corner.
+
         const projectedX = x + velocityX * 200;
         const projectedY = y + velocityY * 200;
 
@@ -220,7 +266,6 @@ card.style.zIndex = "999999";
             window.innerHeight - card.offsetHeight - padding
         );
 
-        // Snap to the nearest projected corner.
         x = projectedX + card.offsetWidth / 2
             < window.innerWidth / 2
             ? padding
@@ -241,7 +286,8 @@ card.style.zIndex = "999999";
     window.addEventListener("pointerup", releaseCard);
     window.addEventListener("pointercancel", releaseCard);
 
-    // Prevent links from opening accidentally after a flick.
+    // Prevent accidental link clicks while dragging.
+
     card.addEventListener("click", (e) => {
         if (moved) {
             e.preventDefault();
@@ -253,16 +299,26 @@ card.style.zIndex = "999999";
         e.preventDefault();
     });
 
-    // Reset when switching between desktop and mobile.
+    // Restore the original desktop layout.
+
     window.addEventListener("resize", () => {
         if (window.innerWidth > 1024) {
+            clearTimeout(animationTimer);
+
             dragging = false;
             moved = false;
+            animating = false;
             pointerId = null;
 
-            card.classList.remove("floating", "dragging");
-            card.style.transform = "";
-            card.style.transition = "";
+            card.classList.remove(
+                "floating",
+                "dragging",
+                "at-bottom"
+            );
+
+            card.style.cssText = "";
+            card.style.backgroundColor = randomColor.background;
+            card.style.color = randomColor.text;
         }
     });
 </script>
