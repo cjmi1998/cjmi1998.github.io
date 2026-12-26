@@ -265,8 +265,8 @@ td:hover {
 @media (hover: hover) {
 
     .contact:hover {
-        background-color: #f21e0f;
-        color: #FFFFFF;
+        background-color: #f21e0f !important;
+        color: #FFFFFF !important;
     }
 }
 
