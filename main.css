@@ -306,8 +306,8 @@ main.main-div .source a { font-size: inherit; }
     background-color: slategray;
     border: 1px solid black;
     border-radius: 0;
-    width: 300px;
-    padding: 25px 15px;
+    width: 200px;
+    padding: 20px 10px;
     box-sizing: border-box;
     font-family: Helvetica, Arial, sans-serif;
     text-align: center;
@@ -318,12 +318,12 @@ main.main-div .source a { font-size: inherit; }
 .contact p,
 .contact a {
     font-family: Helvetica, Arial, sans-serif;
-    font-size: 12px;
+    font-size: 15px;
     font-weight: bold;
     line-height: 1.5;
     letter-spacing: 0.3px;
     color: inherit;
-    margin: 5px 0;
+    margin: 3px 0;
     text-decoration: none;
     overflow-wrap: anywhere;
 }
