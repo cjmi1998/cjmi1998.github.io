@@ -7,33 +7,7 @@
   <title>Carina Imbornone</title>
 
   <link rel="stylesheet" type="text/css" href="main.css?v=6">
-  <style>
-    @media screen and (max-width: 1024px) {
 
-        body.grid {
-            display: flex !important;
-            flex-direction: column !important;
-            height: auto !important;
-            width: 100% !important;
-        }
-
-        .contact {
-            position: static !important;
-            inset: auto !important;
-            order: -1 !important;
-            width: 250px !important;
-            max-width: 100% !important;
-            margin: 0 auto 30px !important;
-            flex-shrink: 0;
-        }
-
-        .main-div {
-            display: block !important;
-            width: 100% !important;
-            max-width: 100% !important;
-        }
-    }
-</style>
 </head>
     
         
@@ -171,7 +145,19 @@
         if (!moved) {
             moved = true;
 
-            card.classList.add("floating", "dragging");
+          const width = card.getBoundingClientRect().width;
+
+card.style.width = `${width}px`;
+card.classList.remove("at-bottom");
+card.classList.add("floating", "dragging");
+
+card.style.position = "fixed";
+card.style.top = "0";
+card.style.left = "0";
+card.style.right = "auto";
+card.style.bottom = "auto";
+card.style.margin = "0";
+card.style.zIndex = "999999";
             card.style.transition = "none";
             card.setPointerCapture(e.pointerId);
         }
