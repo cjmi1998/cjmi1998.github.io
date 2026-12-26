@@ -349,3 +349,31 @@ font-family: Helvetica, Arial, sans-serif;
         padding: 0;
     }
 }
+
+.contact {
+    border: 2px solid currentColor;
+}
+
+.contact,
+.contact p,
+.contact a {
+    font-family: Helvetica, Arial, sans-serif;
+}
+
+@media (max-width: 1024px) {
+    body {
+        overflow-x: clip;
+    }
+
+    .contact {
+        touch-action: pan-y;
+        user-select: none;
+        transform-origin: center;
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+    }
+
+    .contact.dragging {
+        transition: none;
+    }
+}
