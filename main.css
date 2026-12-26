@@ -379,3 +379,10 @@ font-family: Helvetica, Arial, sans-serif;
         transition: none;
     }
 }
+
+@media (max-width: 1024px) {
+    .contact.at-bottom {
+        order: 99 !important;
+        margin: 30px auto 20px !important;
+    }
+}
