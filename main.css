@@ -3,12 +3,14 @@
 /* Global settings */
 
 :root {
-    --line-height: 1.2;
+    --line-height: 1.35;
     --line-height-space: calc(var(--line-height) * 1em);
-    --link-color: #000;
+    --link-color: #171717;
+    --accent-color: #f21e0f;
+    --card-hover-color: #ff392b;
 }
 
-*, 
+*,
 *::before,
 *::after {
     box-sizing: border-box;
@@ -19,7 +21,7 @@ html {
     font-family: "Times New Roman", Times, serif;
     font-size: 1.25rem;
     line-height: var(--line-height);
-    color: #000;
+    color: #171717;
     -webkit-text-size-adjust: 100%;
 }
 
@@ -27,6 +29,7 @@ body {
     margin: 0;
     padding: 1.25rem;
     min-height: 100vh;
+    background-color: #faf9f6;
 }
 
 main {
@@ -64,7 +67,7 @@ p a {
 a:hover,
 a:active,
 p a:hover {
-    color: #f21e0f;
+    color: var(--accent-color);
     text-decoration: none;
 }
 
@@ -125,8 +128,16 @@ figcaption {
     margin-top: 1rem;
 }
 
+/* Section headings */
+
 .main-div p.mb-1 {
+    border-top: 1px solid #171717;
+    padding-top: 10px;
     margin-bottom: 1.5rem;
+}
+
+.main-div > p {
+    margin-bottom: 1rem;
 }
 
 /* Footer */
@@ -137,7 +148,11 @@ p.footer {
 }
 
 .main-div footer {
-    margin-top: 2rem;
+    margin-top: 3rem;
+}
+
+.main-div footer p {
+    margin-bottom: 1rem;
 }
 
 /* Article pages */
@@ -204,69 +219,100 @@ td:hover {
 
 .contact {
     position: fixed;
-    top: 10px;
-    right: 10px;
-    width: 250px;
-    padding: 15px 15px;
+    top: 25px;
+    right: 25px;
+
+    width: fit-content;
+    max-width: 100%;
+    padding: 15px 8px;
+
     background-color: #FFFFFF;
     color: #000000;
-    border: 1px solid #f21e0f;
-}
-
-.contact:hover {
-    background-color: #FFFFFF !important;
-    color: #000000 !important;
-    border-color: #f21e0f;
-}
+    border: 2px solid var(--accent-color);
     border-radius: 0;
 
     font-family: "Times New Roman", Times, serif;
-    font-size: 15px;
-    line-height: 1.2;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 1.1;
     text-align: center;
     letter-spacing: 0;
 
     -webkit-text-size-adjust: 100%;
 
+    box-shadow: 5px 5px 0 #b9b6b0;
     z-index: 1000;
+
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
 }
+
+/* Business card typography */
 
 .contact p,
 .contact a,
 .contact a:visited,
 .contact a:hover,
-.contact a:active {
-    font-family: inherit;
-    font-style: inherit;
-    font-weight: inherit;
+.contact a:active,
+.contact strong {
+    font-family: "Times New Roman", Times, serif;
+    font-style: normal;
+    font-weight: 400;
     font-size: inherit;
     line-height: inherit;
     letter-spacing: inherit;
+    text-align: center;
     color: inherit;
     text-decoration: none;
     overflow-wrap: anywhere;
 }
 
+/* Tight spacing between contact details */
+
 .contact p {
-    margin: 3px 0;
+    margin: 0;
+    line-height: 1.1;
 }
 
 .contact a {
     margin: 0;
 }
 
+/* Name */
 
+.contact p:first-child {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0;
+    margin-top: 5px;
+    margin-bottom: 8px;
+}
 
+/* City */
 
+.contact strong {
+    font-weight: 400;
+}
 
-/* Business card hover color */
+/* Business card hover */
 
 @media (hover: hover) {
 
     .contact:hover {
-        background-color: #780606 !important;
-       
+        background-color: var(--card-hover-color) !important;
+        border-color: var(--accent-color);
         color: #FFFFFF !important;
+    }
+
+    .contact:hover p,
+    .contact:hover a,
+    .contact:hover strong {
+        color: #FFFFFF !important;
+    }
+
+    .contact a:hover {
+        text-decoration: underline;
     }
 }
 
@@ -293,7 +339,8 @@ td:hover {
         grid-column-end: span 6;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
+        justify-content: flex-start;
+        max-width: 680px;
     }
 
     body.grid:has(> main.main-div) {
@@ -345,15 +392,17 @@ td:hover {
         overflow-wrap: anywhere;
     }
 
-    /* Initial card position */
+    /* Mobile business card */
 
     .contact {
         order: 1;
         position: static;
-        width: 250px;
-        max-width: 90%;
-        margin: 20px auto;
-        padding: 25px 15px;
+
+        width: fit-content;
+        max-width: 100%;
+        padding: 15px 8px;
+        margin: 25px auto 35px;
+
         flex-shrink: 0;
 
         touch-action: none;
@@ -369,21 +418,6 @@ td:hover {
         );
 
         will-change: transform;
-    }
-
-    /* Mobile card font */
-
-    .contact,
-    .contact p,
-    .contact a,
-    .contact strong {
-        font-family: "Times New Roman", Times, serif !important;
-        font-size: 15px;
-        -webkit-text-size-adjust: 100%;
-    }
-
-    .contact strong {
-        font-weight: 700;
     }
 
     /* Floating card */
@@ -436,5 +470,3 @@ td:hover {
         padding: 0;
     }
 }
-
-
