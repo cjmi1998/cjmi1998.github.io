@@ -105,7 +105,29 @@
 
         card.style.backgroundColor = randomColor.background;
         card.style.color = randomColor.text;
-    </script>
+    
+       }, { passive: true });
+
+    businessCard.addEventListener("touchmove", (e) => {
+        distance = e.touches[0].clientX - startX;
+
+        let rotation = distance / 15;
+
+        businessCard.style.transform =
+            `translateX(${distance * 0.6}px) rotate(${rotation}deg)`;
+    }, { passive: true });
+
+    function resetCard() {
+        businessCard.classList.remove("dragging");
+        businessCard.style.transform =
+            "translateX(0px) rotate(0deg)";
+        distance = 0;
+    }
+
+    businessCard.addEventListener("touchend", resetCard);
+    businessCard.addEventListener("touchcancel", resetCard);
+</script>
+    
 
 </body>
 </html>
