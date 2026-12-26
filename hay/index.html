@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Shortened Southwestern Hay Market</title>
+
+
+</head>
+
+<body>
+
+    <main>
+
+        <article>
+
+            <header>
+
+                <h1>The Shortened Southwestern Hay Market has left Southern California Behind</h1>
+
+                <p class="byline">By Carina Imbornone</p>
+
+                <p class="date">November 1, 2026</p>
+
+            </header>
+
+            <p>Imperial Valley, an agricultural county in Southern California, is the single largest statewide producer of alfalfa hay, and among the most critical growing districts worldwide. Despite this position of authority in the global hay market, Imperial Valley hay farmers have witnessed a steep price depreciation in the years since August 2022, when they were able to sell alfalfa for $400 a ton.</p>
+
+            <p>This year, Imperial Valley alfalfa growers have only been able to sell their hay, on average, for $192 a ton, 10% less than the statewide average, and 17% less than the rest of the Southwest. “It keeps me up at night,” Andrew Leimgruber, an alfalfa farmer in Imperial County, said. Rising diesel prices have made things tough for him. “Our margins are very thin. The last five years, just breaking even has been a success.”</p>
+
+            <figure>
+
+                <img src="hay-chart.png" alt="Alfalfa hay prices in the Southwest, California, and Southern California from 2020 to 2026.">
+
+            </figure>
+
+            <section class="methodology">
+
+                <h2>Methodology</h2>
+
+                <p>To analyze hay market data, I asked <a href="https://haywireag.com/">HayWire Ag</a> to consolidate hay prices in dollars per ton from the USDA AMS Market News reports for the Southwestern states that rely on the Colorado River water system: California, Arizona, Nevada, Utah, New Mexico, Colorado, and Wyoming. They returned 6,665 rows of formatted data across several hay types (alfalfa, grass, Bermuda, etc) and grades. Low, high, and average prices for confirmed sales between July 2020 and October 2026 were returned. The coverage of sale week data is as follows:</p>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>State</th>
+                                <th>Date Range</th>
+                                <th>Coverage</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>California</td>
+                                <td>Aug 2020 to Oct 2026</td>
+                                <td>272 weeks</td>
+                            </tr>
+
+                            <tr>
+                                <td>Colorado</td>
+                                <td>Jul 2020 to Oct 2026</td>
+                                <td>252 weeks</td>
+                            </tr>
+
+                            <tr>
+                                <td>Wyoming</td>
+                                <td>Jul 2020 to Oct 2026</td>
+                                <td>243 weeks</td>
+                            </tr>
+
+                            <tr>
+                                <td>Utah</td>
+                                <td>Apr 2024 to Oct 2026</td>
+                                <td>87 weeks</td>
+                            </tr>
+
+                            <tr>
+                                <td>New Mexico</td>
+                                <td>Aug 2020 to Aug 2026</td>
+                                <td>68 weeks (sparse)</td>
+                            </tr>
+
+                            <tr>
+                                <td>Arizona</td>
+                                <td>Jul 2024 to Aug 2026</td>
+                                <td>26 weeks (sparse)</td>
+                            </tr>
+
+                            <tr>
+                                <td>Nevada</td>
+                                <td>Aug 2026 onward</td>
+                                <td>5 weeks</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>To standardize this data, I filtered for rows pertaining to alfalfa—the most common hay crop—only.</p>
+
+                <p>Then, I used a pivot table to find three weekly averages: Californian alfalfa price sold (<i>CA_pt_1</i>), South Californian alfalfa price sold (<i>S_CA_pt_2</i>), and Southwest alfalfa price sold (<i>all_pt_3</i>). The pivot tables aggregated data where multiple regional sub-values corresponded to datelines. To find Southern Californian numbers, I aggregated two regions: California South and California South East. Then, I used a vlookup to re-match the regional columns (South CA, CA, and SW) to the corresponding datelines, since some columns did not include data for every dateline.</p>
+
+                <p>Then, I added in a vlookup data layer for water levels on Lake Powell for the corresponding weekly datelines that were tracked for price data. This turned daily Lake Powell data into weekly-formatted corresponding data. However, I decided to not use this data in my analysis, since it would have overly expanded the scope of this story.</p>
+
+                <p>I then charted pricing data and analyzed the findings.</p>
+
+            </section>
+
+        </article>
+
+        <footer>
+
+            <a href="mailto:carinaimbornone@gmail.com">carinaimbornone@gmail.com</a>
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>
