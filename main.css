@@ -331,6 +331,10 @@ main.main-div .source a { font-size: inherit; }
     text-decoration: underline;
 }
 
+th:hover, td:hover {
+    filter: invert(100%);
+    cursor: pointer;
+
 @media (max-width: 768px) {
     .contact {
         position: static;
