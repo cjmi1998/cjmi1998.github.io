@@ -298,3 +298,33 @@ main.main-div .source a { font-size: inherit; }
   body.grid { max-width: 36rem; margin: 0 auto; }
   main.main-div + footer { margin-top: 2rem; padding: 1.5rem 0; }
 }
+
+.contact {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: slategray;
+    color: white;
+    border: 1px solid black;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.15);
+    font-size: 14px;
+    z-index: 1000;
+}
+
+.contact a {
+    color: inherit;
+}
+
+.contact p {
+    color: inherit;
+    margin: 5px 0;
+}
+
+@media (max-width: 768px) {
+    .contact {
+        position: static;
+        margin: 20px 0;
+    }
+}
