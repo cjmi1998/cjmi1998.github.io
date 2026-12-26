@@ -204,10 +204,10 @@ td:hover {
 
 .contact {
     position: fixed;
-    top: 20px;
-    right: 20px;
-    width: 270px;
-    padding: 25px 15px;
+    top: 10px;
+    right: 10px;
+    width: 250px;
+    padding: 15px 15px;
     background-color: #FFFFFF;
     color: #000000;
     border: 1px solid #f21e0f;
@@ -221,7 +221,6 @@ td:hover {
     border-radius: 0;
 
     font-family: "Times New Roman", Times, serif;
-    font-weight: 400;
     font-size: 15px;
     line-height: 1.2;
     text-align: center;
@@ -229,7 +228,6 @@ td:hover {
 
     -webkit-text-size-adjust: 100%;
 
-    box-shadow: 3px 4px 8px rgba(0, 0, 0, 0.15);
     z-index: 1000;
 }
 
@@ -257,9 +255,7 @@ td:hover {
     margin: 0;
 }
 
-.contact strong {
-    font-weight: 700;
-}
+
 
 
 
