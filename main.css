@@ -470,3 +470,10 @@ td:hover {
         padding: 0;
     }
 }
+
+@media (max-width: 1024px) {
+    .contact {
+        width: 100%;
+        max-width: 100%;
+    }
+}
